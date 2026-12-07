@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('peserta', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->nullable()->unique()->constrained('users')->cascadeOnDelete();
             $table->string('nama', 100);
             $table->string('nim', 20);
             $table->string('instansi', 100);
