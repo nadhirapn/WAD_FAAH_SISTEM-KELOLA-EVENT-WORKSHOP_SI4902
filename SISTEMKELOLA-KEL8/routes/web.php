@@ -71,3 +71,9 @@ Route::middleware('auth')->group(function () {
 Route::get('/events/{event}', [EventController::class, 'show'])
     ->whereNumber('event')
     ->name('events.show');
+
+// Endpoint JSON untuk TP Modul 5
+Route::get('/api/events', function () {
+    return \App\Models\Event::all();
+});
+
