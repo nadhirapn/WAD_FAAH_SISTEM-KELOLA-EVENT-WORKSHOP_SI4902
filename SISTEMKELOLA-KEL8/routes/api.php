@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\PesertaApiController;
+use App\Http\Controllers\Api\EventApiController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\Route;
+
+Route::apiResource('pengelolaan_event', EventApiController::class);
 
 Route::apiResource('peserta', PesertaApiController::class)
     ->parameters(['peserta' => 'peserta'])
